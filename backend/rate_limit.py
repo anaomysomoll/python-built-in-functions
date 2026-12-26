@@ -22,6 +22,31 @@ DEFAULT_DB = Path(__file__).with_name("ai_usage.sqlite3")
 
 def check_rate_limit(client_ip):
 
+    storage_backend = (
+        os.getenv("AI_RATE_LIMIT_BACKEND", "sqlite")
+        .strip()
+        .lower()
+    )
+
+    if storage_backend == "postgres":
+
+        from backend.postgres_rate_limit import (
+            check_postgres_rate_limit
+        )
+
+        return check_postgres_rate_limit(
+            client_ip,
+            MAX_CALLS_PER_MINUTE,
+            MAX_DAILY_CALLS
+        )
+
+    if storage_backend != "sqlite":
+
+        raise HTTPException(
+            status_code=429,
+            detail="AI usage tracking is misconfigured."
+        )
+
     db_path = os.getenv("AI_RATE_LIMIT_DB") or str(DEFAULT_DB)
 
     try:

@@ -59,11 +59,30 @@ if DEMO_AUTH_REQUIRED:
 # Temporary cloud AI safety guard.
 # Keep hosted AI disabled until persistent usage
 # tracking has been configured.
+# Hosted AI requires authentication and persistent storage.
 if IS_RENDER and AI_ENABLED:
 
-    raise RuntimeError(
-        "Hosted AI requires persistent usage tracking."
-    )
+    if not DEMO_AUTH_REQUIRED:
+
+        raise RuntimeError(
+            "Hosted AI requires private demo authentication."
+        )
+
+    if (
+        os.getenv("AI_RATE_LIMIT_BACKEND", "")
+        .strip()
+        .lower() != "postgres"
+    ):
+
+        raise RuntimeError(
+            "Hosted AI requires PostgreSQL usage tracking."
+        )
+
+    if not os.getenv("AI_RATE_LIMIT_DATABASE_URL"):
+
+        raise RuntimeError(
+            "Hosted AI requires a configured database connection."
+        )
 
 app = FastAPI(title="Python Learning Platform")
 
