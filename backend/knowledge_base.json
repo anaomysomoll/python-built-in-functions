@@ -1,0 +1,712 @@
+[
+  {
+    "name": "abs()",
+    "category": "math",
+    "signature": "abs(x)",
+    "description": "Returns the non-negative absolute value of a real number, or the magnitude of a complex number.",
+    "input": "x = -7",
+    "output": "7",
+    "example": "abs(-7)\n# 7\nabs(3-4j)\n# 5.0",
+    "source": "https://docs.python.org/3/library/functions.html#abs"
+  },
+  {
+    "name": "aiter()",
+    "category": "io",
+    "signature": "aiter(async_iterable)",
+    "description": "Turns an async-iterable object into an async iterator, so you can step through it with anext().",
+    "input": "an async-iterable object",
+    "output": "an async iterator",
+    "example": "it = aiter(my_async_gen())",
+    "source": "https://docs.python.org/3/library/functions.html#aiter"
+  },
+  {
+    "name": "all()",
+    "category": "iterable",
+    "signature": "all(iterable)",
+    "description": "Checks a whole iterable and returns True only if every item is truthy (or the iterable is empty).",
+    "input": "[1, 2, 3]",
+    "output": "True",
+    "example": "all([1, 2, 3])\n# True\nall([1, 0, 3])\n# False",
+    "source": "https://docs.python.org/3/library/functions.html#all"
+  },
+  {
+    "name": "anext()",
+    "category": "io",
+    "signature": "anext(async_iterator, default)",
+    "description": "The async version of next() — awaited to pull the next value from an async iterator.",
+    "input": "an async iterator",
+    "output": "next value (awaited)",
+    "example": "value = await anext(it)",
+    "source": "https://docs.python.org/3/library/functions.html#anext"
+  },
+  {
+    "name": "any()",
+    "category": "iterable",
+    "signature": "any(iterable)",
+    "description": "Returns True the moment it finds one truthy item in an iterable; False if none are truthy.",
+    "input": "[0, 0, 5]",
+    "output": "True",
+    "example": "any([0, 0, 5])\n# True\nany([0, 0, 0])\n# False",
+    "source": "https://docs.python.org/3/library/functions.html#any"
+  },
+  {
+    "name": "ascii()",
+    "category": "string",
+    "signature": "ascii(object)",
+    "description": "Like repr(), but escapes any non-ASCII characters so the result is plain ASCII text.",
+    "input": "'café'",
+    "output": "\"'caf\\xe9'\"",
+    "example": "ascii('café')\n# \"'caf\\xe9'\"",
+    "source": "https://docs.python.org/3/library/functions.html#ascii"
+  },
+  {
+    "name": "bin()",
+    "category": "type",
+    "signature": "bin(x)",
+    "description": "Converts an integer into its binary text form, prefixed with 0b.",
+    "input": "10",
+    "output": "'0b1010'",
+    "example": "bin(10)\n# '0b1010'",
+    "source": "https://docs.python.org/3/library/functions.html#bin"
+  },
+  {
+    "name": "bool()",
+    "category": "type",
+    "signature": "bool(x)",
+    "description": "Evaluates a value using Python's truthiness rules and returns True or False.",
+    "input": "0",
+    "output": "False",
+    "example": "bool(0)\n# False\nbool('hi')\n# True",
+    "source": "https://docs.python.org/3/library/functions.html#bool"
+  },
+  {
+    "name": "breakpoint()",
+    "category": "advanced",
+    "signature": "breakpoint()",
+    "description": "Drops you straight into the debugger at the line where it's called, saving an explicit pdb import.",
+    "input": "(no arguments needed)",
+    "output": "opens the debugger",
+    "example": "breakpoint()\n# (Pdb) prompt appears",
+    "source": "https://docs.python.org/3/library/functions.html#breakpoint"
+  },
+  {
+    "name": "bytearray()",
+    "category": "type",
+    "signature": "bytearray(source)",
+    "description": "Builds a mutable sequence of bytes, which you can edit in place unlike bytes objects.",
+    "input": "5",
+    "output": "bytearray(b'\\x00\\x00\\x00\\x00\\x00')",
+    "example": "bytearray(5)\n# bytearray(b'\\x00\\x00\\x00\\x00\\x00')",
+    "source": "https://docs.python.org/3/library/functions.html#bytearray"
+  },
+  {
+    "name": "bytes()",
+    "category": "type",
+    "signature": "bytes(source)",
+    "description": "Creates an immutable sequence of bytes, useful for raw binary data.",
+    "input": "'hi', 'utf-8'",
+    "output": "b'hi'",
+    "example": "bytes('hi', 'utf-8')\n# b'hi'",
+    "source": "https://docs.python.org/3/library/functions.html#bytes"
+  },
+  {
+    "name": "callable()",
+    "category": "object",
+    "signature": "callable(object)",
+    "description": "Tells you whether an object can be called like a function (has a __call__ method).",
+    "input": "print",
+    "output": "True",
+    "example": "callable(print)\n# True\ncallable(42)\n# False",
+    "source": "https://docs.python.org/3/library/functions.html#callable"
+  },
+  {
+    "name": "chr()",
+    "category": "string",
+    "signature": "chr(i)",
+    "description": "Turns a Unicode code point number into the matching single character.",
+    "input": "97",
+    "output": "'a'",
+    "example": "chr(97)\n# 'a'\nchr(8364)\n# '€'",
+    "source": "https://docs.python.org/3/library/functions.html#chr"
+  },
+  {
+    "name": "classmethod()",
+    "category": "object",
+    "signature": "@classmethod",
+    "description": "Decorator that turns a method into one bound to the class itself rather than an instance.",
+    "input": "a method definition",
+    "output": "a class method",
+    "example": "class C:\n    @classmethod\n    def make(cls):\n        return cls()",
+    "source": "https://docs.python.org/3/library/functions.html#classmethod"
+  },
+  {
+    "name": "compile()",
+    "category": "advanced",
+    "signature": "compile(source, filename, mode)",
+    "description": "Compiles a string of Python source (or an AST) into a code object that exec() or eval() can run.",
+    "input": "'1 + 1', '<string>', 'eval'",
+    "output": "a code object",
+    "example": "c = compile('1 + 1', '<string>', 'eval')\neval(c)\n# 2",
+    "source": "https://docs.python.org/3/library/functions.html#compile"
+  },
+  {
+    "name": "complex()",
+    "category": "type",
+    "signature": "complex(real, imag)",
+    "description": "Builds a complex number from real/imaginary parts, or parses one from a string.",
+    "input": "2, 3",
+    "output": "(2+3j)",
+    "example": "complex(2, 3)\n# (2+3j)",
+    "source": "https://docs.python.org/3/library/functions.html#complex"
+  },
+  {
+    "name": "delattr()",
+    "category": "object",
+    "signature": "delattr(object, name)",
+    "description": "Removes a named attribute from an object, equivalent to writing del object.name.",
+    "input": "obj, 'color'",
+    "output": "attribute removed",
+    "example": "class Item:\n    pass\n\nobj = Item()\nobj.color = 'red'\ndelattr(obj, 'color')\nhasattr(obj, 'color')\n# False",
+    "source": "https://docs.python.org/3/library/functions.html#delattr"
+  },
+  {
+    "name": "dict()",
+    "category": "type",
+    "signature": "dict(**kwargs)",
+    "description": "Creates a new dictionary, from keyword args, a mapping, or an iterable of key/value pairs.",
+    "input": "a=1, b=2",
+    "output": "{'a': 1, 'b': 2}",
+    "example": "dict(a=1, b=2)\n# {'a': 1, 'b': 2}",
+    "source": "https://docs.python.org/3/library/functions.html#dict"
+  },
+  {
+    "name": "dir()",
+    "category": "scope",
+    "signature": "dir(object)",
+    "description": "Lists the names available in the current scope, or the attributes of an object if you pass one.",
+    "input": "[1, 2, 3]",
+    "output": "a sorted list of attribute names",
+    "example": "dir([1, 2])\n# ['append', 'clear', 'copy', ...]",
+    "source": "https://docs.python.org/3/library/functions.html#dir"
+  },
+  {
+    "name": "divmod()",
+    "category": "math",
+    "signature": "divmod(a, b)",
+    "description": "Returns a tuple containing the quotient from floor division and the remainder.",
+    "input": "7, 2",
+    "output": "(3, 1)",
+    "example": "divmod(7, 2)\n# (3, 1)",
+    "source": "https://docs.python.org/3/library/functions.html#divmod"
+  },
+  {
+    "name": "enumerate()",
+    "category": "iterable",
+    "signature": "enumerate(iterable, start=0)",
+    "description": "Wraps an iterable so each item comes paired with a running index, handy for numbered loops.",
+    "input": "['a', 'b']",
+    "output": "[(0, 'a'), (1, 'b')]",
+    "example": "list(enumerate(['a', 'b']))\n# [(0, 'a'), (1, 'b')]",
+    "source": "https://docs.python.org/3/library/functions.html#enumerate"
+  },
+  {
+    "name": "eval()",
+    "category": "advanced",
+    "signature": "eval(source)",
+    "description": "Evaluates a Python expression and returns its result. Only evaluate expressions you trust.",
+    "input": "'2 + 3'",
+    "output": "5",
+    "example": "x = 1\neval('x + 1')\n# 2",
+    "source": "https://docs.python.org/3/library/functions.html#eval"
+  },
+  {
+    "name": "exec()",
+    "category": "advanced",
+    "signature": "exec(source)",
+    "description": "Executes Python statements and returns None. Only execute code you trust.",
+    "input": "'x = 5\\nprint(x)'",
+    "output": "5 (printed)",
+    "example": "exec('x = 5\\nprint(x)')\n# 5",
+    "source": "https://docs.python.org/3/library/functions.html#exec"
+  },
+  {
+    "name": "filter()",
+    "category": "functional",
+    "signature": "filter(function, iterable)",
+    "description": "Returns an iterator containing items for which a function returns a truthy value. With None, it keeps truthy items.",
+    "input": "lambda n: n>2, [1,2,3,4]",
+    "output": "[3, 4]",
+    "example": "list(filter(lambda n: n > 2, [1, 2, 3, 4]))\n# [3, 4]",
+    "source": "https://docs.python.org/3/library/functions.html#filter"
+  },
+  {
+    "name": "float()",
+    "category": "type",
+    "signature": "float(x)",
+    "description": "Converts a number or numeric string into a floating-point value.",
+    "input": "'3.14'",
+    "output": "3.14",
+    "example": "float('3.14')\n# 3.14",
+    "source": "https://docs.python.org/3/library/functions.html#float"
+  },
+  {
+    "name": "format()",
+    "category": "string",
+    "signature": "format(value, format_spec)",
+    "description": "Formats a single value into a string according to a format-spec mini-language pattern.",
+    "input": "255, '#x'",
+    "output": "'0xff'",
+    "example": "format(255, '#x')\n# '0xff'",
+    "source": "https://docs.python.org/3/library/functions.html#format"
+  },
+  {
+    "name": "frozenset()",
+    "category": "type",
+    "signature": "frozenset(iterable)",
+    "description": "Creates an immutable version of a set — useful as a dict key or set element.",
+    "input": "[1, 2, 2, 3]",
+    "output": "frozenset({1, 2, 3})",
+    "example": "frozenset([1, 2, 2, 3])\n# frozenset({1, 2, 3})",
+    "source": "https://docs.python.org/3/library/functions.html#frozenset"
+  },
+  {
+    "name": "getattr()",
+    "category": "object",
+    "signature": "getattr(object, name, default)",
+    "description": "Fetches a named attribute from an object by string name, with an optional fallback value.",
+    "input": "obj, 'name', 'n/a'",
+    "output": "the attribute or 'n/a'",
+    "example": "class Person:\n    name = 'Ada'\n\nobj = Person()\ngetattr(obj, 'name', 'n/a')\n# 'Ada'",
+    "source": "https://docs.python.org/3/library/functions.html#getattr"
+  },
+  {
+    "name": "globals()",
+    "category": "scope",
+    "signature": "globals()",
+    "description": "Returns a dictionary representing the current module's global namespace.",
+    "input": "(no arguments)",
+    "output": "a dict of global names/values",
+    "example": "globals()['__name__']\n# '__main__'",
+    "source": "https://docs.python.org/3/library/functions.html#globals"
+  },
+  {
+    "name": "hasattr()",
+    "category": "object",
+    "signature": "hasattr(object, name)",
+    "description": "Checks whether an object has a given attribute, returning True or False.",
+    "input": "obj, 'name'",
+    "output": "True / False",
+    "example": "class Person:\n    name = 'Ada'\n\nobj = Person()\nhasattr(obj, 'name')\n# True",
+    "source": "https://docs.python.org/3/library/functions.html#hasattr"
+  },
+  {
+    "name": "hash()",
+    "category": "advanced",
+    "signature": "hash(object)",
+    "description": "Returns an integer hash value for an object, used internally for fast dict/set lookups.",
+    "input": "'hello'",
+    "output": "an integer",
+    "example": "hash('hello')\n# e.g. 5299...(varies)",
+    "source": "https://docs.python.org/3/library/functions.html#hash"
+  },
+  {
+    "name": "help()",
+    "category": "scope",
+    "signature": "help(request)",
+    "description": "Opens Python's interactive help system for a module, function, class, or object.",
+    "input": "len",
+    "output": "prints documentation",
+    "example": "help(len)\n# Help on built-in function len...",
+    "source": "https://docs.python.org/3/library/functions.html#help"
+  },
+  {
+    "name": "hex()",
+    "category": "type",
+    "signature": "hex(x)",
+    "description": "Converts an integer to a lowercase hexadecimal string, prefixed with 0x.",
+    "input": "255",
+    "output": "'0xff'",
+    "example": "hex(255)\n# '0xff'",
+    "source": "https://docs.python.org/3/library/functions.html#hex"
+  },
+  {
+    "name": "id()",
+    "category": "advanced",
+    "signature": "id(object)",
+    "description": "Returns an integer identity that is unique among objects with overlapping lifetimes.",
+    "input": "x",
+    "output": "a unique integer",
+    "example": "x = object()\nid(x)\n# An integer that varies between runs",
+    "source": "https://docs.python.org/3/library/functions.html#id"
+  },
+  {
+    "name": "input()",
+    "category": "io",
+    "signature": "input(prompt)",
+    "description": "Displays an optional prompt, then reads and returns a line of text typed by the user.",
+    "input": "'Name: '",
+    "output": "whatever the user typed",
+    "example": "name = input('Name: ')\n# Name: Ada\n# name -> 'Ada'",
+    "source": "https://docs.python.org/3/library/functions.html#input"
+  },
+  {
+    "name": "int()",
+    "category": "type",
+    "signature": "int(x, base=10)",
+    "description": "Converts a number or string into an integer, optionally parsing a given numeric base.",
+    "input": "'FF', 16",
+    "output": "255",
+    "example": "int('FF', 16)\n# 255",
+    "source": "https://docs.python.org/3/library/functions.html#int"
+  },
+  {
+    "name": "isinstance()",
+    "category": "object",
+    "signature": "isinstance(object, classinfo)",
+    "description": "Checks if an object is an instance of a class (or any class in a tuple of classes).",
+    "input": "5, int",
+    "output": "True",
+    "example": "isinstance(5, int)\n# True",
+    "source": "https://docs.python.org/3/library/functions.html#isinstance"
+  },
+  {
+    "name": "issubclass()",
+    "category": "object",
+    "signature": "issubclass(cls, classinfo)",
+    "description": "Checks whether one class is a subclass of another (a class counts as its own subclass).",
+    "input": "bool, int",
+    "output": "True",
+    "example": "issubclass(bool, int)\n# True",
+    "source": "https://docs.python.org/3/library/functions.html#issubclass"
+  },
+  {
+    "name": "iter()",
+    "category": "iterable",
+    "signature": "iter(iterable)",
+    "description": "Produces an iterator from an iterable object, or repeatedly calls a function until a sentinel value.",
+    "input": "[1, 2, 3]",
+    "output": "an iterator",
+    "example": "it = iter([1, 2, 3])\nnext(it)\n# 1",
+    "source": "https://docs.python.org/3/library/functions.html#iter"
+  },
+  {
+    "name": "len()",
+    "category": "iterable",
+    "signature": "len(object)",
+    "description": "Returns how many items are in a sequence or collection.",
+    "input": "'hello'",
+    "output": "5",
+    "example": "len('hello')\n# 5",
+    "source": "https://docs.python.org/3/library/functions.html#len"
+  },
+  {
+    "name": "list()",
+    "category": "type",
+    "signature": "list(iterable)",
+    "description": "Builds a new, mutable list from any iterable, or an empty list with no arguments.",
+    "input": "(1, 2, 3)",
+    "output": "[1, 2, 3]",
+    "example": "list((1, 2, 3))\n# [1, 2, 3]",
+    "source": "https://docs.python.org/3/library/functions.html#list"
+  },
+  {
+    "name": "locals()",
+    "category": "scope",
+    "signature": "locals()",
+    "description": "Returns a mapping of the current local variable names to their values.",
+    "input": "(no arguments)",
+    "output": "a dict of local names/values",
+    "example": "def f():\n    x = 1\n    return locals()\n\nf()\n# {'x': 1}",
+    "source": "https://docs.python.org/3/library/functions.html#locals"
+  },
+  {
+    "name": "map()",
+    "category": "functional",
+    "signature": "map(function, iterable)",
+    "description": "Applies a function to every item of an iterable and returns an iterator of the results.",
+    "input": "str, [1, 2, 3]",
+    "output": "['1', '2', '3']",
+    "example": "list(map(str, [1, 2, 3]))\n# ['1', '2', '3']",
+    "source": "https://docs.python.org/3/library/functions.html#map"
+  },
+  {
+    "name": "max()",
+    "category": "iterable",
+    "signature": "max(iterable, key=None)",
+    "description": "Finds the largest item in an iterable, or the largest of several arguments.",
+    "input": "[3, 7, 2]",
+    "output": "7",
+    "example": "max([3, 7, 2])\n# 7",
+    "source": "https://docs.python.org/3/library/functions.html#max"
+  },
+  {
+    "name": "memoryview()",
+    "category": "type",
+    "signature": "memoryview(object)",
+    "description": "Creates a view onto a buffer's memory without copying it, for efficient slicing of binary data.",
+    "input": "b'abc'",
+    "output": "<memory at 0x...>",
+    "example": "mv = memoryview(b'abc')\nmv[0]\n# 97",
+    "source": "https://docs.python.org/3/library/functions.html#memoryview"
+  },
+  {
+    "name": "min()",
+    "category": "iterable",
+    "signature": "min(iterable, key=None)",
+    "description": "Finds the smallest item in an iterable, or the smallest of several arguments.",
+    "input": "[3, 7, 2]",
+    "output": "2",
+    "example": "min([3, 7, 2])\n# 2",
+    "source": "https://docs.python.org/3/library/functions.html#min"
+  },
+  {
+    "name": "next()",
+    "category": "iterable",
+    "signature": "next(iterator, default)",
+    "description": "Pulls the next item out of an iterator, or returns a default if it's exhausted.",
+    "input": "it (from iter([1,2]))",
+    "output": "1, then 2",
+    "example": "it = iter([1, 2])\nnext(it)\n# 1",
+    "source": "https://docs.python.org/3/library/functions.html#next"
+  },
+  {
+    "name": "object()",
+    "category": "object",
+    "signature": "object()",
+    "description": "Creates a bare, featureless object — the base class every other Python class inherits from.",
+    "input": "(no arguments)",
+    "output": "a new plain object",
+    "example": "o = object()\ntype(o)\n# <class 'object'>",
+    "source": "https://docs.python.org/3/library/functions.html#object"
+  },
+  {
+    "name": "oct()",
+    "category": "type",
+    "signature": "oct(x)",
+    "description": "Converts an integer to an octal string, prefixed with 0o.",
+    "input": "8",
+    "output": "'0o10'",
+    "example": "oct(8)\n# '0o10'",
+    "source": "https://docs.python.org/3/library/functions.html#oct"
+  },
+  {
+    "name": "open()",
+    "category": "io",
+    "signature": "open(file, mode='r')",
+    "description": "Opens a file and returns a file object you can read from or write to.",
+    "input": "'notes.txt', 'r'",
+    "output": "a file object",
+    "example": "# Assumes notes.txt exists in the current directory\nwith open('notes.txt') as f:\n    text = f.read()",
+    "source": "https://docs.python.org/3/library/functions.html#open"
+  },
+  {
+    "name": "ord()",
+    "category": "string",
+    "signature": "ord(c)",
+    "description": "Returns the Unicode code point of a single character — the inverse of chr().",
+    "input": "'a'",
+    "output": "97",
+    "example": "ord('a')\n# 97",
+    "source": "https://docs.python.org/3/library/functions.html#ord"
+  },
+  {
+    "name": "pow()",
+    "category": "math",
+    "signature": "pow(base, exp, mod=None)",
+    "description": "Raises a number to a power, and can also compute a modular power efficiently.",
+    "input": "2, 10",
+    "output": "1024",
+    "example": "pow(2, 10)\n# 1024\npow(4, 3, 5)\n# 4",
+    "source": "https://docs.python.org/3/library/functions.html#pow"
+  },
+  {
+    "name": "print()",
+    "category": "io",
+    "signature": "print(*objects, sep=' ', end='\\n')",
+    "description": "Writes text to the console (or another stream), joining multiple values with a separator.",
+    "input": "'Hello', 'World'",
+    "output": "Hello World",
+    "example": "print('Hello', 'World')\n# Hello World",
+    "source": "https://docs.python.org/3/library/functions.html#print"
+  },
+  {
+    "name": "property()",
+    "category": "object",
+    "signature": "property(fget, fset, fdel)",
+    "description": "Creates a managed attribute with getter/setter/deleter functions, often used as a decorator.",
+    "input": "a getter function",
+    "output": "a property descriptor",
+    "example": "class C:\n    @property\n    def x(self):\n        return self._x",
+    "source": "https://docs.python.org/3/library/functions.html#property"
+  },
+  {
+    "name": "range()",
+    "category": "iterable",
+    "signature": "range(start, stop, step=1)",
+    "description": "Produces an immutable, memory-efficient sequence of numbers, commonly used to drive loops.",
+    "input": "0, 5",
+    "output": "range(0, 5)",
+    "example": "list(range(0, 5))\n# [0, 1, 2, 3, 4]",
+    "source": "https://docs.python.org/3/library/functions.html#range"
+  },
+  {
+    "name": "repr()",
+    "category": "string",
+    "signature": "repr(object)",
+    "description": "Returns an unambiguous string representation of an object, often usable to recreate it.",
+    "input": "'hi'",
+    "output": "\"'hi'\"",
+    "example": "repr('hi')\n# \"'hi'\"",
+    "source": "https://docs.python.org/3/library/functions.html#repr"
+  },
+  {
+    "name": "reversed()",
+    "category": "iterable",
+    "signature": "reversed(sequence)",
+    "description": "Returns an iterator that walks a sequence back to front.",
+    "input": "[1, 2, 3]",
+    "output": "[3, 2, 1]",
+    "example": "list(reversed([1, 2, 3]))\n# [3, 2, 1]",
+    "source": "https://docs.python.org/3/library/functions.html#reversed"
+  },
+  {
+    "name": "round()",
+    "category": "math",
+    "signature": "round(number, ndigits=None)",
+    "description": "Rounds a number to the nearest integer or specified decimal precision. Exact halfway cases use ties-to-even for built-in numeric types.",
+    "input": "3.14159, 2",
+    "output": "3.14",
+    "example": "round(3.14159, 2)\n# 3.14",
+    "source": "https://docs.python.org/3/library/functions.html#round"
+  },
+  {
+    "name": "set()",
+    "category": "type",
+    "signature": "set(iterable)",
+    "description": "Creates a new mutable set of unique, unordered elements from an iterable.",
+    "input": "[1, 2, 2, 3]",
+    "output": "{1, 2, 3}",
+    "example": "set([1, 2, 2, 3])\n# {1, 2, 3}",
+    "source": "https://docs.python.org/3/library/functions.html#set"
+  },
+  {
+    "name": "setattr()",
+    "category": "object",
+    "signature": "setattr(object, name, value)",
+    "description": "Assigns a value to a named attribute on an object, equivalent to object.name = value.",
+    "input": "obj, 'x', 5",
+    "output": "attribute set",
+    "example": "class Item:\n    pass\n\nobj = Item()\nsetattr(obj, 'x', 5)\nobj.x\n# 5",
+    "source": "https://docs.python.org/3/library/functions.html#setattr"
+  },
+  {
+    "name": "slice()",
+    "category": "iterable",
+    "signature": "slice(start, stop, step)",
+    "description": "Creates a slice object representing a range of indices, the same thing produced by a[1:5].",
+    "input": "1, 5",
+    "output": "slice(1, 5, None)",
+    "example": "s = slice(1, 5)\n[0,1,2,3,4,5,6][s]\n# [1, 2, 3, 4]",
+    "source": "https://docs.python.org/3/library/functions.html#slice"
+  },
+  {
+    "name": "sorted()",
+    "category": "iterable",
+    "signature": "sorted(iterable, key=None, reverse=False)",
+    "description": "Returns a new sorted list built from the items of any iterable.",
+    "input": "[3, 1, 2]",
+    "output": "[1, 2, 3]",
+    "example": "sorted([3, 1, 2])\n# [1, 2, 3]",
+    "source": "https://docs.python.org/3/library/functions.html#sorted"
+  },
+  {
+    "name": "staticmethod()",
+    "category": "object",
+    "signature": "@staticmethod",
+    "description": "Decorator that turns a method into one that doesn't receive an implicit self or cls argument.",
+    "input": "a method definition",
+    "output": "a static method",
+    "example": "class C:\n    @staticmethod\n    def add(a, b):\n        return a + b",
+    "source": "https://docs.python.org/3/library/functions.html#staticmethod"
+  },
+  {
+    "name": "str()",
+    "category": "type",
+    "signature": "str(object)",
+    "description": "Returns a human-readable string version of an object.",
+    "input": "42",
+    "output": "'42'",
+    "example": "str(42)\n# '42'",
+    "source": "https://docs.python.org/3/library/functions.html#str"
+  },
+  {
+    "name": "sum()",
+    "category": "math",
+    "signature": "sum(iterable, start=0)",
+    "description": "Adds up all the items of an iterable, starting from an optional initial value.",
+    "input": "[1, 2, 3]",
+    "output": "6",
+    "example": "sum([1, 2, 3])\n# 6",
+    "source": "https://docs.python.org/3/library/functions.html#sum"
+  },
+  {
+    "name": "super()",
+    "category": "object",
+    "signature": "super()",
+    "description": "Returns a proxy that lets you call methods from a parent (or sibling) class, handy in inheritance.",
+    "input": "(inside a method)",
+    "output": "a proxy to the parent class",
+    "example": "class Dog(Animal):\n    def speak(self):\n        return super().speak() + '!'",
+    "source": "https://docs.python.org/3/library/functions.html#super"
+  },
+  {
+    "name": "tuple()",
+    "category": "type",
+    "signature": "tuple(iterable)",
+    "description": "Builds a new, immutable tuple from any iterable.",
+    "input": "[1, 2, 3]",
+    "output": "(1, 2, 3)",
+    "example": "tuple([1, 2, 3])\n# (1, 2, 3)",
+    "source": "https://docs.python.org/3/library/functions.html#tuple"
+  },
+  {
+    "name": "type()",
+    "category": "object",
+    "signature": "type(object)",
+    "description": "With one argument, returns an object's type; with three, dynamically creates a brand-new class.",
+    "input": "42",
+    "output": "<class 'int'>",
+    "example": "type(42)\n# <class 'int'>",
+    "source": "https://docs.python.org/3/library/functions.html#type"
+  },
+  {
+    "name": "vars()",
+    "category": "scope",
+    "signature": "vars(object)",
+    "description": "Returns the __dict__ of a module, class, or instance; with no argument, behaves like locals().",
+    "input": "an object",
+    "output": "its attribute dict",
+    "example": "class Item:\n    pass\n\nobj = Item()\nobj.x = 1\nobj.y = 2\nvars(obj)\n# {'x': 1, 'y': 2}",
+    "source": "https://docs.python.org/3/library/functions.html#vars"
+  },
+  {
+    "name": "zip()",
+    "category": "iterable",
+    "signature": "zip(*iterables, strict=False)",
+    "description": "Pairs items from iterables, stopping at the shortest by default. With strict=True, unequal lengths raise ValueError.",
+    "input": "[1,2,3], ['a','b','c']",
+    "output": "[(1,'a'), (2,'b'), (3,'c')]",
+    "example": "list(zip([1,2,3], ['a','b','c']))\n# [(1, 'a'), (2, 'b'), (3, 'c')]",
+    "source": "https://docs.python.org/3/library/functions.html#zip"
+  },
+  {
+    "name": "__import__()",
+    "category": "advanced",
+    "signature": "__import__(name)",
+    "description": "The low-level function the import statement calls behind the scenes; rarely used directly.",
+    "input": "'math'",
+    "output": "the math module",
+    "example": "math = __import__('math')\nmath.pi\n# 3.14159...",
+    "source": "https://docs.python.org/3/library/functions.html#__import__"
+  }
+]

@@ -1,0 +1,281 @@
+/* ========================================
+   THEME TOGGLE BUTTON
+   ======================================== */
+
+#theme-toggle {
+  min-height: 40px;
+
+  padding: 10px 15px;
+
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background 0.15s ease,
+    transform 0.12s ease;
+}
+
+#theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+#theme-toggle:active {
+  transform: translateY(2px);
+}
+
+#theme-toggle:focus-visible {
+  outline: 2px solid #ffd43b;
+
+  outline-offset: 3px;
+}
+
+
+/* ========================================
+   DARK THEME DESIGN TOKENS
+   ======================================== */
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --sky: #0b1220;
+
+  --ink: #e2e8f0;
+  --muted: #a7b8ce;
+
+  --blue: #8fc4ff;
+  --blue-deep: #b8d8ff;
+  --blue-mid: #659ee0;
+
+  --blue-light: #203952;
+  --blue-pale: #31445e;
+
+  --code-bg: #080f1b;
+  --code-text: #cfe3ff;
+
+  --surface: #162335;
+  --surface-hover: #203952;
+  --surface-depth: #080f1b;
+
+  --primary: #245fa7;
+  --primary-hover: #246cc0;
+  --primary-depth: #0a3263;
+
+  --banner-text: #d4e4ff;
+
+  --page-background: #0b1220;
+
+  --banner-background:
+    linear-gradient(
+      135deg,
+      #10243d,
+      #163967,
+      #1d5fb0
+    );
+}
+
+
+/* ========================================
+   DARK MODE: PRACTICE EXERCISES
+   ======================================== */
+
+html[data-theme="dark"] .practice-option {
+  background: #1c2d44;
+  color: var(--ink);
+
+  border-color: var(--blue-pale);
+}
+
+html[data-theme="dark"] .practice-option:hover {
+  background: #28425f;
+}
+
+html[data-theme="dark"] .practice-option.is-correct {
+  background: #163c30;
+  color: #86efac;
+
+  border-color: #39a878;
+}
+
+html[data-theme="dark"] .practice-option.is-wrong {
+  background: #44252c;
+  color: #fca5a5;
+
+  border-color: #cf6868;
+}
+
+html[data-theme="dark"] .practice-feedback.success {
+  color: #86efac;
+}
+
+html[data-theme="dark"] .practice-feedback.incorrect {
+  color: #fca5a5;
+}
+
+
+/* ========================================
+   DARK MODE: PYTHON PLAYGROUND
+   ======================================== */
+
+html[data-theme="dark"] .playground {
+  background: var(--surface);
+
+  border-color: var(--blue-pale);
+}
+
+html[data-theme="dark"] .playground-button {
+  background: #1c2d44;
+  color: #dbeafe;
+
+  border-color: var(--blue-pale);
+}
+
+html[data-theme="dark"] .playground-button.primary {
+  background: var(--primary);
+  color: #ffffff;
+
+  border-color: var(--primary);
+}
+
+html[data-theme="dark"] .playground-button.primary:not(:disabled):hover {
+  background: var(--primary-hover);
+}
+
+html[data-theme="dark"] .playground-input {
+  background: var(--sky);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .playground-editor-toolbar {
+  background: #172333;
+}
+
+html[data-theme="dark"] .playground-gutter {
+  background: #131e2d;
+}
+
+
+/* ========================================
+   DARK MODE: AI CHATBOT
+   ======================================== */
+
+html[data-theme="dark"] #chat-panel {
+  background: var(--surface);
+
+  border-color: var(--blue-pale);
+}
+
+html[data-theme="dark"] #chat-messages {
+  background: var(--sky);
+}
+
+html[data-theme="dark"] .chat-message.bot {
+  background: #1c2d44;
+  color: var(--ink);
+
+  border-color: var(--blue-pale);
+}
+
+html[data-theme="dark"] .chat-message.bot.error {
+  background: #44252c;
+  color: #fca5a5;
+}
+
+html[data-theme="dark"] .chat-message.formatted p,
+html[data-theme="dark"] .chat-message.formatted h4,
+html[data-theme="dark"] .chat-message.formatted strong {
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .chat-message.formatted code {
+  background: #28425f;
+  color: var(--blue-deep);
+}
+
+html[data-theme="dark"] .chat-code-block code {
+  background: transparent;
+  color: var(--ink);
+}
+
+html[data-theme="dark"] #chat-form {
+  border-color: var(--blue-pale);
+}
+
+html[data-theme="dark"] #chat-input {
+  background: var(--sky);
+  color: var(--ink);
+
+  border-color: var(--blue-pale);
+}
+
+html[data-theme="dark"] .chat-notice {
+  color: var(--muted);
+}
+
+html[data-theme="dark"] .chat-sources {
+  border-color: var(--blue-pale);
+}
+
+html[data-theme="dark"] .chat-sources-title {
+  color: var(--muted);
+}
+
+html[data-theme="dark"] .chat-sources a {
+  background: var(--blue-light);
+  color: var(--blue-deep);
+
+  border-color: var(--blue-pale);
+}
+
+
+/* ========================================
+   MOBILE COMPONENT ADJUSTMENTS
+   ======================================== */
+
+@media (max-width: 600px) {
+
+  #theme-toggle {
+    font-size: 0.8rem;
+    padding: 10px;
+  }
+
+  #chat-panel {
+    left: 12px;
+    right: 12px;
+
+    bottom: 80px;
+
+    width: auto;
+
+    height: min(540px, calc(100vh - 100px));
+    height: min(540px, calc(100dvh - 100px));
+  }
+
+}
+
+
+/* ========================================
+   ACCESSIBILITY
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #theme-toggle {
+    transition: none;
+  }
+
+  #theme-toggle:active {
+    transform: none;
+  }
+
+}

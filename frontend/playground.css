@@ -1,0 +1,414 @@
+/* ========================================
+   PLAYGROUND CONTAINER
+   ======================================== */
+
+.playground {
+  --playground-depth: #ccdced;
+
+  margin: 18px 0 0;
+
+  background: #ffffff;
+
+  border: 1px solid var(--blue-pale, #dceaff);
+  border-radius: var(--radius, 14px);
+
+  box-shadow: 0 4px 0 var(--playground-depth);
+
+  overflow: hidden;
+}
+
+html[data-theme="dark"] .playground {
+  --playground-depth: #080f1b;
+}
+
+.playground-summary {
+  cursor: pointer;
+
+  color: var(--blue-deep, #13315c);
+
+  font-size: 1rem;
+  font-weight: 800;
+
+  padding: 15px 18px;
+}
+
+.playground[open] .playground-summary {
+  border-bottom: 1px solid var(--blue-pale, #dceaff);
+
+  background: var(--blue-light, #eaf2fc);
+}
+
+.playground-body {
+  padding: 18px;
+  min-width: 0;
+}
+
+.playground-description {
+  margin: 0 0 15px;
+
+  color: var(--muted, #5b7290);
+
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+
+/* ========================================
+   IDE-STYLE CODE PANEL
+   ======================================== */
+
+.playground-code-panel {
+  width: 100%;
+  min-width: 0;
+
+  background: var(--code-bg, #0f1b2d);
+
+  border: 1px solid var(--blue-pale);
+  border-radius: 10px;
+
+  overflow: hidden;
+}
+
+.playground-editor-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+  padding: 10px 12px;
+
+  background: #1b3047;
+  color: #dceaff;
+
+  border-bottom: 1px solid #31445e;
+
+  font-size: 0.8rem;
+}
+
+.playground-editor-toolbar label {
+  font-weight: 700;
+}
+
+#playground-cursor {
+  color: #b8cce0;
+
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+
+  white-space: nowrap;
+}
+
+
+/* Editor layout */
+
+.playground-numbered-editor {
+  display: grid;
+
+  grid-template-columns:
+    max-content minmax(0, 1fr);
+
+  min-width: 0;
+
+  font-family:
+    "SFMono-Regular",
+    Consolas,
+    "Courier New",
+    monospace;
+
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+
+/* Line numbers */
+
+.playground-gutter {
+  position: relative;
+
+  overflow: hidden;
+
+  width: calc(2ch + 16px);
+
+  background: #172333;
+  color: #9aafc7;
+
+  user-select: none;
+}
+
+#playground-lines {
+  position: absolute;
+
+  top: 0;
+  right: 0;
+  left: 0;
+
+  padding: 12px 8px;
+
+  text-align: right;
+  white-space: pre;
+
+  line-height: inherit;
+}
+
+
+/* Python textarea */
+
+#playground-code {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 140px;
+
+  margin: 0;
+  padding: 12px;
+
+  background: var(--code-bg, #0f1b2d);
+  color: var(--code-text, #cfe3ff);
+
+  border: 0;
+  border-radius: 0;
+
+  font: inherit;
+  line-height: inherit;
+
+  tab-size: 4;
+  white-space: pre;
+
+  overflow: auto;
+  overflow-wrap: normal;
+  word-break: normal;
+
+  resize: vertical;
+}
+
+.playground-code-panel:focus-within {
+  outline: 2px solid #3b82c4;
+  outline-offset: 2px;
+}
+
+#playground-code:focus {
+  outline: none;
+}
+
+
+/* Keyboard instructions */
+
+.playground-shortcuts {
+  margin: 8px 0 12px;
+
+  font-size: 0.72rem;
+  line-height: 1.5;
+
+  color: var(--muted);
+}
+
+
+/* ========================================
+   PROGRAM INPUT
+   ======================================== */
+
+.playground-label {
+  display: block;
+
+  margin: 9px 0 6px;
+
+  font-size: 0.8rem;
+  font-weight: 700;
+
+  color: var(--blue-deep, #13315c);
+}
+
+.playground-input {
+  display: block;
+
+  width: 100%;
+
+  padding: 12px;
+
+  background: var(--sky, #f4f8ff);
+  color: var(--ink, #142433);
+
+  border: 1px solid var(--blue-pale, #dceaff);
+  border-radius: 8px;
+
+  font-family:
+    "SFMono-Regular",
+    Consolas,
+    "Courier New",
+    monospace;
+
+  font-size: 0.9rem;
+  line-height: 1.6;
+
+  resize: vertical;
+}
+
+
+/* ========================================
+   INTERACTIVE BUTTONS
+   ======================================== */
+
+.playground-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: 9px;
+
+  margin: 12px 0 16px;
+}
+
+.playground-button {
+  min-height: 40px;
+
+  padding: 9px 14px;
+
+  background: #ffffff;
+  color: var(--blue-deep, #13315c);
+
+  border: 1px solid var(--blue-pale, #dceaff);
+  border-radius: 9px;
+
+  box-shadow: 0 3px 0 var(--playground-depth);
+
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 650;
+
+  cursor: pointer;
+
+  transition:
+    background 0.15s ease,
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.playground-button.primary {
+  background: #1d5fb0;
+  color: #ffffff;
+
+  border-color: #1d5fb0;
+
+  box-shadow: 0 3px 0 #103e78;
+}
+
+
+/* Hover effects */
+
+@media (hover: hover) {
+
+  .playground-button:not(:disabled):hover {
+    border-color: #3b82c4;
+  }
+
+  .playground-button.primary:not(:disabled):hover {
+    background: #246cc0;
+  }
+
+}
+
+
+/* Physical button press */
+
+.playground-button:not(:disabled):active {
+  transform: translateY(2px);
+
+  box-shadow: 0 1px 0 var(--playground-depth);
+}
+
+.playground-button.primary:not(:disabled):active {
+  box-shadow: 0 1px 0 #103e78;
+}
+
+.playground-button:disabled {
+  opacity: 0.5;
+
+  box-shadow: none;
+
+  cursor: not-allowed;
+}
+
+
+/* ========================================
+   STATUS AND OUTPUT
+   ======================================== */
+
+.playground-status {
+  color: var(--muted, #5b7290);
+
+  font-size: 0.82rem;
+}
+
+.playground-output {
+  margin: 0;
+
+  min-height: 65px;
+  max-height: 320px;
+
+  overflow: auto;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.playground-output.has-error {
+  color: #ffb7b7;
+}
+
+
+/* ========================================
+   ACCESSIBILITY
+   ======================================== */
+
+.playground-input:focus-visible,
+.playground-summary:focus-visible,
+.playground-button:focus-visible {
+  outline: 2px solid #3b82c4;
+
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .playground-button {
+    transition: none;
+  }
+
+  .playground-button:not(:disabled):active {
+    transform: none;
+  }
+
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+   ======================================== */
+
+@media (max-width: 600px) {
+
+  .playground-body {
+    padding: 12px;
+  }
+
+  .playground-numbered-editor,
+  .playground-input {
+    font-size: 16px;
+  }
+
+  .playground-editor-toolbar {
+    padding: 9px 10px;
+  }
+
+  .playground-button {
+    min-height: 44px;
+
+    padding: 8px 12px;
+  }
+
+  .playground-shortcuts {
+    font-size: 0.68rem;
+  }
+
+}
