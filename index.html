@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Python Built-in Functions</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="exercises.css">
+<link rel="stylesheet" href="playground.css">
+<link rel="stylesheet" href="chatbot.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="quick-nav" aria-label="Main navigation">
+
+  <a href="#filters" class="nav-box">
+    Functions
+  </a>
+
+  <a href="#python-playground" class="nav-box" id="nav-playground">
+    Playground
+  </a>
+
+  <button type="button" class="nav-box nav-ai" id="nav-ai">
+    AI Tutor
+  </button>
+
+  <a href="https://www.python.org/"
+     class="nav-box"
+     target="_blank"
+     rel="noopener noreferrer">
+    Python.org ↗
+  </a>
+
+</nav>
+
+  <div class="banner">
+    <div class="banner-top">
+      <div class="brand">
+        <svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="pyBlue" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#5aa7e6"/>
+              <stop offset="1" stop-color="#1d5fb0"/>
+            </linearGradient>
+            <linearGradient id="pyYellow" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffe873"/>
+              <stop offset="1" stop-color="#ffd43b"/>
+            </linearGradient>
+          </defs>
+          <path fill="url(#pyBlue)" d="M63.4 6c-5.6 0-11 .5-15.6 1.4-13.8 2.4-16.3 7.6-16.3 17v12.4h32.6v4.1H19.9c-9.6 0-18 5.7-20.6 16.7-3 12.6-3.1 20.5 0 33.6C1.7 101.4 8 108 17.6 108h11.3V93.2c0-10.8 9.4-20.3 20.6-20.3H79c9.2 0 16.6-7.6 16.6-16.8V24.4c0-8.9-7.5-15.6-16.6-17.1C73.6 6.4 68.6 6 63.4 6zM47.1 15.7c3.5 0 6.4 2.9 6.4 6.5s-2.9 6.4-6.4 6.4c-3.6 0-6.4-2.9-6.4-6.4 0-3.6 2.9-6.5 6.4-6.5z"/>
+          <path fill="url(#pyYellow)" d="M97.5 34.9v14.4c0 11.2-9.6 20.7-20.6 20.7H49c-9 0-16.6 7.7-16.6 16.8v31.6c0 8.9 7.8 14.2 16.6 16.8 10.6 3.1 20.6 3.6 32.6 0 8.2-2.4 16.6-7.1 16.6-16.8V106H65.7v-4.1H115c9.6 0 13.2-6.7 16.6-16.7 3.5-10.3 3.4-20.2 0-33.6-2.5-9.6-7-16.7-16.6-16.7zM80.8 88.7c3.6 0 6.4 2.9 6.4 6.4 0 3.6-2.9 6.5-6.4 6.5-3.5 0-6.4-2.9-6.4-6.5 0-3.5 2.9-6.4 6.4-6.4z"/>
+        </svg>
+        <div>
+          <h1>Python Built-in Functions</h1>
+          <p>An interactive guide to Python built-in functions</p>
+        </div>
+      </div>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input id="searchInput" type="text" placeholder="Search abs(), zip(), sorted() ...">
+      </div>
+    </div>
+    <p class="banner-desc">
+      The Python interpreter ships with a set of functions and types that are always available &mdash;
+      no imports required. Tap any card below to reveal what it takes in, what it hands back, and a
+      quick example. The full reference lives at the official docs:
+      <a href="https://docs.python.org/3/library/functions.html" target="_blank" rel="noopener">docs.python.org/3/library/functions.html</a>
+    </p>
+    <span class="count-pill" id="countPill">69 functions</span>
+  </div>
+
+  <div class="filters" id="filters"></div>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty-state" id="emptyState">No functions match your search. Try a different term.</div>
+
+  <footer>
+    Descriptions written for quick scanning &middot; verify edge cases in the
+    <a href="https://docs.python.org/3/library/functions.html" target="_blank" rel="noopener">official Python docs</a>
+  </footer>
+</div>
+
+<script src="script.js"></script>
+<script src="exercises.js"></script>
+<script src="playground.js"></script>
+<script src="chatbot.js"></script>
+<script src="theme.js"></script>
+<script src="navigation.js"></script>
+<script src="tutor_suggestions.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+/* Scoped styling for the new practice sections; keep the reference design. */
+
+/* The original card details had a 420px cap. Practice needs room to expand. */
+.card.open .extra.has-practice {
+  max-height: none;
+  overflow: visible;
+}
+
+.practice {
+  border-top: 1px solid var(--blue-pale, #dceaff);
+  margin-top: 16px;
+  padding-top: 14px;
+  cursor: default;
+}
+
+.practice-title {
+  color: var(--blue-deep, #13315c);
+  font-size: 0.94rem;
+  margin: 0 0 7px;
+  font-weight: 800;
+}
+
+.practice-prompt {
+  color: var(--ink, #142433);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin: 0 0 10px;
+}
+
+.practice-choices {
+  display: grid;
+  gap: 7px;
+  margin-top: 10px;
+}
+.practice-option {
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.practice-option:hover {
+  border-color: var(--blue-mid, #3b82c4);
+  background: var(--blue-light, #eaf2fc);
+}
+
+.practice-option.is-correct {
+  background: #eefaf1;
+  border-color: #278454;
+  color: #156439;
+}
+
+.practice-option.is-wrong {
+  background: #fff3f2;
+  border-color: #bf453b;
+  color: #922f28;
+}
+
+.practice-option.is-correct::before { content: "✓ "; }
+.practice-option.is-wrong::before { content: "× "; }
+
+.practice-feedback {
+  font-size: 0.85rem;
+  margin: 9px 0;
+  line-height: 1.5;
+}
+
+.practice-feedback:empty { display: none; }
+.practice-feedback.success { color: #156439; }
+.practice-feedback.incorrect { color: #922f28; }
+
+.practice-retry {
+  font: inherit;
+  background: transparent;
+  color: var(--blue, #1d5fb0);
+  font-size: 0.8rem;
+  border: 0;
+  padding: 9px 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.practice-option:focus-visible,
+.practice-retry:focus-visible {
+  outline: 2px solid var(--blue, #1d5fb0);
+  outline-offset: 2px;
+}
