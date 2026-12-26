@@ -174,9 +174,11 @@ def chat(request: ChatRequest, http_request: Request):
     if client is None:
 
         return reference_fallback(
-            references,
-            "The AI tutor is currently unavailable."
-        )
+        references,
+        "Live AI is not enabled in this deployment. "
+        "You can still explore Python functions, "
+        "explanations, and examples in reference mode."
+    )
 
     # Augment prompt with retrieved knowledge
     prompt = json.dumps(
