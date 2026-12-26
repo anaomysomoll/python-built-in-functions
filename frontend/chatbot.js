@@ -26,21 +26,32 @@
       hidden
       aria-label="Python AI Tutor">
 
-      <div class="chat-header">
+      <div class="chat-header" role="group">
 
-        <div>
+        <div class="chat-window-title">
           <h3>Python AI Tutor</h3>
           <p>Your Python learning assistant</p>
         </div>
 
-        <button
-          id="chat-close"
-          type="button"
-          aria-label="Close chatbot">
+        <div class="chat-window-actions">
 
-          &times;
+          <button
+            id="chat-expand"
+            type="button"
+            aria-label="Expand chat window"
+            title="Expand chat window">
+            ⤢
+          </button>
 
-        </button>
+          <button
+            id="chat-close"
+            type="button"
+            aria-label="Close chatbot"
+            title="Close chatbot">
+            &times;
+          </button>
+
+        </div>
 
       </div>
 
@@ -126,12 +137,367 @@
 
 
   // ========================================
+  // MOVABLE AND EXPANDABLE CHAT WINDOW
+  // ========================================
+
+  const chatHeader = panel.querySelector(".chat-header");
+  const expandButton = panel.querySelector("#chat-expand");
+
+  const desktopChat =
+    window.matchMedia("(min-width: 601px)");
+
+  const VIEWPORT_MARGIN = 8;
+  const KEYBOARD_STEP = 12;
+
+  let chatDrag = null;
+
+
+  // Reset the window to its default position
+
+  function resetChatPosition() {
+
+    panel.classList.remove("chat-positioned");
+
+    panel.style.removeProperty("--chat-x");
+    panel.style.removeProperty("--chat-y");
+
+  }
+
+
+  // Prevent the window from leaving the viewport
+
+  function positionChat(left, top) {
+
+    if (panel.hidden || !desktopChat.matches) return;
+
+    const rect = panel.getBoundingClientRect();
+
+    const viewportWidth =
+      document.documentElement.clientWidth;
+
+    const viewportHeight = window.innerHeight;
+
+    const maxX = Math.max(
+      VIEWPORT_MARGIN,
+      viewportWidth - rect.width - VIEWPORT_MARGIN
+    );
+
+    const maxY = Math.max(
+      VIEWPORT_MARGIN,
+      viewportHeight - rect.height - VIEWPORT_MARGIN
+    );
+
+    const x = Math.min(
+      maxX,
+      Math.max(VIEWPORT_MARGIN, left)
+    );
+
+    const y = Math.min(
+      maxY,
+      Math.max(VIEWPORT_MARGIN, top)
+    );
+
+    panel.style.setProperty("--chat-x", x + "px");
+    panel.style.setProperty("--chat-y", y + "px");
+
+    panel.classList.add("chat-positioned");
+
+  }
+
+
+  // Keep the window visible after resizing
+
+  function clampChatPosition() {
+
+    if (
+      panel.hidden ||
+      !desktopChat.matches ||
+      !panel.classList.contains("chat-positioned")
+    ) return;
+
+    const rect = panel.getBoundingClientRect();
+
+    positionChat(rect.left, rect.top);
+
+  }
+
+
+  // Expand or restore the chat window
+
+  function setChatExpanded(expanded) {
+
+    panel.classList.toggle("is-expanded", expanded);
+
+    const label = expanded
+      ? "Restore chat window"
+      : "Expand chat window";
+
+    expandButton.textContent = expanded
+      ? "⤡"
+      : "⤢";
+
+    expandButton.setAttribute("aria-label", label);
+
+    expandButton.title = label;
+
+    clampChatPosition();
+
+  }
+
+
+  expandButton.addEventListener("click", () => {
+
+    if (!desktopChat.matches) return;
+
+    setChatExpanded(
+      !panel.classList.contains("is-expanded")
+    );
+
+  });
+
+
+  // Start dragging using pointer capture
+
+  chatHeader.addEventListener("pointerdown", event => {
+
+    if (
+      !desktopChat.matches ||
+      !event.isPrimary ||
+      event.button !== 0 ||
+      event.target.closest("button") ||
+      chatDrag
+    ) return;
+
+    const rect = panel.getBoundingClientRect();
+
+    chatDrag = {
+
+      id: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      left: rect.left,
+      top: rect.top
+
+    };
+
+    event.preventDefault();
+
+    chatHeader.focus({
+      preventScroll: true
+    });
+
+    chatHeader.setPointerCapture(event.pointerId);
+
+    chatHeader.classList.add("is-dragging");
+
+  });
+
+
+  // Move the chat window
+
+  chatHeader.addEventListener("pointermove", event => {
+
+    if (
+      !chatDrag ||
+      event.pointerId !== chatDrag.id
+    ) return;
+
+    positionChat(
+
+      chatDrag.left + event.clientX - chatDrag.startX,
+
+      chatDrag.top + event.clientY - chatDrag.startY
+
+    );
+
+  });
+
+
+  // Stop dragging
+
+  function stopChatDrag() {
+
+    const id = chatDrag?.id;
+
+    chatDrag = null;
+
+    chatHeader.classList.remove("is-dragging");
+
+    if (
+      id !== undefined &&
+      chatHeader.hasPointerCapture(id)
+    ) {
+
+      chatHeader.releasePointerCapture(id);
+
+    }
+
+  }
+
+
+  for (const type of [
+    "pointerup",
+    "pointercancel",
+    "lostpointercapture"
+  ]) {
+
+    chatHeader.addEventListener(type, event => {
+
+      if (
+        chatDrag &&
+        event.pointerId === chatDrag.id
+      ) {
+
+        stopChatDrag();
+
+      }
+
+    });
+
+  }
+
+
+  // Double-click the header to reset the window
+
+  chatHeader.addEventListener("dblclick", event => {
+
+    if (
+      desktopChat.matches &&
+      !event.target.closest("button")
+    ) {
+
+      resetChatPosition();
+
+    }
+
+  });
+
+
+  // Accessible keyboard movement
+
+  chatHeader.addEventListener("keydown", event => {
+
+    if (
+      !desktopChat.matches ||
+      event.target !== chatHeader
+    ) return;
+
+    if (event.key === "Home") {
+
+      event.preventDefault();
+
+      resetChatPosition();
+
+      return;
+
+    }
+
+    const directions = {
+
+      ArrowLeft: [-1, 0],
+      ArrowRight: [1, 0],
+      ArrowUp: [0, -1],
+      ArrowDown: [0, 1]
+
+    };
+
+    if (!Object.hasOwn(directions, event.key)) return;
+
+    event.preventDefault();
+
+    const [dx, dy] = directions[event.key];
+
+    const step = event.shiftKey
+      ? 48
+      : KEYBOARD_STEP;
+
+    const rect = panel.getBoundingClientRect();
+
+    positionChat(
+
+      rect.left + dx * step,
+
+      rect.top + dy * step
+
+    );
+
+  });
+
+
+  // Responsive window behavior
+
+  function updateChatLayout() {
+
+    stopChatDrag();
+
+    chatHeader.tabIndex =
+      desktopChat.matches ? 0 : -1;
+
+    chatHeader.setAttribute(
+
+      "aria-label",
+
+      desktopChat.matches
+
+        ? "Chat window. Use arrow keys to move; Home resets position."
+
+        : "Chat window controls"
+
+    );
+
+    chatHeader.title = desktopChat.matches
+
+      ? "Drag to move. Double-click to reset position."
+
+      : "";
+
+    // Narrow screens retain their normal layout
+
+    if (!desktopChat.matches) {
+
+      resetChatPosition();
+
+      setChatExpanded(false);
+
+    } else {
+
+      clampChatPosition();
+
+    }
+
+  }
+
+
+  desktopChat.addEventListener(
+    "change",
+    updateChatLayout
+  );
+
+  window.addEventListener(
+    "resize",
+    clampChatPosition
+  );
+
+  updateChatLayout();
+
+
+  // ========================================
   // OPEN AND CLOSE CHATBOT
   // ========================================
 
   function setOpen(open, focusInput = true) {
 
     panel.hidden = !open;
+
+    if (open) {
+
+      clampChatPosition();
+
+    } else {
+
+      stopChatDrag();
+
+    }
 
     toggle.setAttribute(
       "aria-expanded",
@@ -142,7 +508,9 @@
 
       if (focusInput && !input.disabled) {
 
-        input.focus({ preventScroll: true });
+        input.focus({
+          preventScroll: true
+        });
 
       } else {
 
@@ -154,7 +522,9 @@
 
     } else {
 
-      toggle.focus({ preventScroll: true });
+      toggle.focus({
+        preventScroll: true
+      });
 
     }
 
@@ -170,8 +540,11 @@
 
   });
 
+
   close.addEventListener("click", () => {
+
     setOpen(false);
+
   });
 
 
@@ -219,7 +592,9 @@
   function showSuggestions(name = "") {
 
     suggestionTitle.textContent = name
+
       ? "Questions about " + name
+
       : "Suggested questions";
 
     const questions = name ? [
@@ -269,8 +644,8 @@
   }
 
 
-  // Custom event for connecting function cards
-  // and search results to the AI tutor.
+  // Connect function cards and search results
+  // to the AI tutor
 
   document.addEventListener("python-tutor:context", event => {
 
@@ -287,7 +662,7 @@
 
     setOpen(true, false);
 
-    // Preserve a question the user is already writing.
+    // Preserve the user's current draft
 
     if (
       !input.value.trim() ||
@@ -295,8 +670,11 @@
     ) {
 
       fillQuestion(
+
         "What does " + name + " do?",
+
         false
+
       );
 
     }
@@ -304,7 +682,7 @@
   });
 
 
-  // Initialize general question suggestions.
+  // Initialize general suggestions
 
   showSuggestions();
 
@@ -335,7 +713,7 @@
   }
 
 
-  // Render inline Markdown without raw HTML.
+  // Render inline Markdown without raw HTML
 
   function appendInline(element, text) {
 
@@ -347,17 +725,21 @@
     for (const match of text.matchAll(pattern)) {
 
       element.appendChild(
+
         document.createTextNode(
           text.slice(lastIndex, match.index)
         )
+
       );
 
       const node = document.createElement(
+
         match[1] !== undefined
           ? "code"
           : match[2] !== undefined
             ? "strong"
             : "em"
+
       );
 
       node.textContent =
@@ -371,15 +753,17 @@
     }
 
     element.appendChild(
+
       document.createTextNode(
         text.slice(lastIndex)
       )
+
     );
 
   }
 
 
-  // Split Markdown table cells.
+  // Split Markdown table cells
 
   function splitTableRow(line) {
 
@@ -479,12 +863,14 @@
       }
 
 
-      // Simple Markdown tables
+      // Markdown tables
 
       const header = splitTableRow(line);
 
       const separator = lines[i + 1]
+
         ? splitTableRow(lines[i + 1])
+
         : [];
 
       if (
@@ -520,11 +906,15 @@
           cells.forEach(value => {
 
             const cell = document.createElement(
+
               isHeader ? "th" : "td"
+
             );
 
             if (isHeader) {
+
               cell.scope = "col";
+
             }
 
             appendInline(cell, value);
@@ -551,7 +941,9 @@
             splitTableRow(lines[i + 1]);
 
           if (cells.length !== header.length) {
+
             break;
+
           }
 
           addRow(tbody, cells, false);
@@ -643,8 +1035,11 @@
           document.createElement("li");
 
         appendInline(
+
           item,
+
           numbered ? numbered[2] : bullet[1]
+
         );
 
         activeList.appendChild(item);
@@ -704,7 +1099,7 @@
 
         const url = new URL(source.url);
 
-        // Allow only official Python function docs.
+        // Allow only official Python documentation
 
         if (
           url.origin !== "https://docs.python.org" ||
@@ -759,7 +1154,9 @@
       busy ? "..." : "Send";
 
     suggestionList
+
       .querySelectorAll("button")
+
       .forEach(button => {
 
         button.disabled = busy;
@@ -774,7 +1171,9 @@
     const question = input.value.trim();
 
     if (!question || send.disabled) {
+
       return;
+
     }
 
     addMessage(question, "user");
@@ -810,8 +1209,11 @@
         },
 
         body: JSON.stringify({
+
           message: question,
+
           history: conversationHistory
+
         }),
 
         signal: controller.signal
@@ -824,9 +1226,13 @@
       if (!response.ok) {
 
         throw new Error(
+
           typeof data?.detail === "string"
+
             ? data.detail
+
             : "The AI tutor is currently unavailable."
+
         );
 
       }
@@ -845,16 +1251,17 @@
       }
 
 
-      // Render the actual AI response.
+      // Render the AI response
 
       renderReply(loading, reply);
 
-      // Display retrieved documentation references.
+
+      // Display retrieved references
 
       appendSources(loading, data.sources);
 
 
-      // Store the completed conversation exchange.
+      // Store completed conversation exchange
 
       conversationHistory.push({
 
@@ -866,7 +1273,8 @@
 
       });
 
-      // Keep only three previous exchanges.
+
+      // Keep only the last three exchanges
 
       if (
         conversationHistory.length > MAX_HISTORY
@@ -884,8 +1292,11 @@
       );
 
       loading.textContent =
+
         error.name === "AbortError"
+
           ? "The request took too long. Please try again."
+
           : error.message;
 
       loading.classList.add("error");
@@ -902,7 +1313,8 @@
       if (
         !panel.hidden &&
         (
-          panel.contains(document.activeElement) ||
+          document.activeElement === input ||
+          document.activeElement === send ||
           document.activeElement === document.body
         )
       ) {
@@ -918,8 +1330,7 @@
   }
 
 
-  // Only submit questions when the user presses Send
-  // or submits the form with Enter.
+  // Submit only when requested by the user
 
   form.addEventListener("submit", event => {
 
