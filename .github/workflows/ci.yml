@@ -18,6 +18,7 @@ jobs:
     env:
       AI_ENABLED: "false"
       GEMINI_API_KEY: ""
+      DEMO_AUTH_REQUIRED: "false"
 
     steps:
 
@@ -48,6 +49,12 @@ jobs:
 
       - name: Run automated security tests
         run: python -m unittest backend.test_security -v
+
+      - name: Run private demo authentication tests
+        run: python -m unittest backend.test_demo_auth -v
+
+      - name: Run RAG retrieval evaluation
+        run: python -m backend.test_retriever
 
       - name: Run RAG retrieval evaluation
         run: python -m backend.test_retriever
