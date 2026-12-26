@@ -1,10 +1,23 @@
-# Python Learning Platform with AI Tutor
+# Python Built-in Functions with AI Tutor
+
+[![Python CI](https://github.com/anaomysomoll/python-built-in-functions/actions/workflows/ci.yml/badge.svg)](https://github.com/anaomysomoll/python-built-in-functions/actions/workflows/ci.yml)
 
 An interactive full-stack educational web application for learning Python
 built-in functions, practicing programming, and receiving AI-assisted explanations.
 
 The platform combines an interactive Python reference, coding exercises,
 a browser-based Python playground, and a retrieval-augmented AI tutor.
+
+## Live Demo
+
+The application is deployed on Render.
+
+**[Launch Python Learning Platform](https://python-built-in-functions.onrender.com/)**
+
+- The public demo operates in reference mode without live Gemini calls.
+- The free hosting instance may require additional time to start
+  after a period of inactivity.
+- Local development supports optional Gemini integration.
 
 ## Features
 
@@ -62,6 +75,8 @@ a browser-based Python playground, and a retrieval-augmented AI tutor.
 | Testing | unittest, FastAPI TestClient |
 | Dependency Security | pip-audit |
 | Continuous Integration | GitHub Actions |
+| Containerization | Docker, Docker Compose |
+| Cloud Deployment | Render |
 | Version Control | Git, GitHub |
 
 ## System Architecture
@@ -80,18 +95,27 @@ flowchart TD
 
     P --> W[Web Worker]
     W --> PY[Pyodide Runtime]
+    PY --> O[Program Output]
 
-    C --> A[FastAPI Backend]
-    A --> S[Security Middleware]
-    S --> K[Knowledge Retriever]
-    K --> D[Local Knowledge Base]
+    C --> S[Security Middleware]
+    S --> A[FastAPI Chat Endpoint]
+    A --> K[Knowledge Retriever]
 
-    K --> L[SQLite Rate Limiter]
-    L --> G[Google Gemini]
-    L --> B[Local Reference Fallback]
-    G --> B
-    G --> F
-    B --> F
+    K <--> D[Local Knowledge Base]
+
+    K --> T{AI Enabled?}
+
+    T -->|Yes| L[SQLite Rate Limiter]
+    T -->|No| B[Local Reference Fallback]
+
+    L -->|Allowed| G[Google Gemini]
+    L -->|Rate Limited| B
+
+    G -->|Success| RESP[Response and References]
+    G -->|Failure| B
+
+    B --> RESP
+    RESP --> F
 ```
 
 The Python playground executes student code in the browser rather than
@@ -103,12 +127,19 @@ when live AI is enabled.
 
 ## Retrieval-Augmented Generation
 
+Retrieval-Augmented Generation (RAG) combines information retrieval
+with large language model generation.
+
+Instead of relying entirely on the language model's existing knowledge,
+the application retrieves relevant information from a local knowledge
+base and includes it as additional context.
+
 The RAG system follows these steps:
 
 1. Receive the student's question.
 2. Identify relevant Python built-in functions.
 3. Retrieve information from the local knowledge base.
-4. Combine the retrieved information with the question and recent conversation.
+4. Combine retrieved information with the question and recent conversation.
 5. Generate an AI-assisted explanation.
 6. Return the response and retrieved references.
 
@@ -147,14 +178,16 @@ The application includes:
 - Basic Content Security Policy
 - Concurrent chat request limits
 - Request upload and execution timeouts
-- Persistent SQLite-based AI usage tracking
-- Four Gemini calls per minute per client IP
-- Thirty Gemini calls globally per rolling 24 hours
+- SQLite-based AI usage tracking
+- Four Gemini request attempts per minute per client IP
+- Thirty Gemini request attempts globally per rolling 24 hours
 - Bounded API retries
 - Configurable Gemini shutdown switch
 - Safe rendering of AI-generated responses
 - Browser-side Python execution
 - Local reference fallback
+- Non-root Docker application user
+- Private files excluded from the Docker build context
 
 Persistent usage tracking depends on the SQLite database surviving
 server restarts and redeployments.
@@ -162,10 +195,13 @@ server restarts and redeployments.
 The stricter Content Security Policy is currently in report-only mode
 to evaluate compatibility with the browser-based Python runtime.
 
+These measures reduce common security risks but do not constitute
+a comprehensive production security assessment.
+
 ## Project Structure
 
 ```text
-BasicPythonFunctions/
+python-built-in-functions/
 ├── .github/
 │   └── workflows/
 │       └── ci.yml
@@ -197,11 +233,81 @@ BasicPythonFunctions/
 │   ├── theme.js
 │   ├── theme.css
 │   └── tutor_suggestions.js
+├── .dockerignore
 ├── .gitignore
+├── Dockerfile
+├── compose.yaml
 └── README.md
 ```
 
-## Run Locally
+## Getting Started
+
+Clone the repository:
+
+```bash
+git clone https://github.com/anaomysomoll/python-built-in-functions.git
+cd python-built-in-functions
+```
+
+The application can be started using Docker or a local
+Python virtual environment.
+
+## Option 1: Run with Docker
+
+The application supports containerized deployment using
+Docker and Docker Compose.
+
+### Prerequisites
+
+- Docker Desktop or Docker Engine
+- Docker Compose
+
+### Build and start the application
+
+```bash
+docker compose up --build -d
+```
+
+Open:
+
+http://127.0.0.1:8003
+
+The Docker image includes the Python runtime, backend
+dependencies, frontend, and FastAPI server.
+
+The application runs as a non-root user inside the container.
+Private environment files, virtual environments, and local
+databases are excluded from the Docker build context.
+
+AI is disabled by default. Reference mode remains available
+without a Gemini API key.
+
+No local Python installation or virtual environment is
+required when running the application with Docker.
+
+### View container status
+
+```bash
+docker compose ps
+```
+
+### View application logs
+
+```bash
+docker compose logs -f
+```
+
+### Stop the application
+
+```bash
+docker compose down
+```
+
+The default Docker configuration is intended for local development
+and demonstration. Container-local database changes are not
+guaranteed to survive container replacement.
+
+## Option 2: Run Locally
 
 The application was developed and tested locally with Python 3.14.
 
@@ -260,6 +366,39 @@ python -m uvicorn backend.main:app --reload --port 8001
 Open:
 
 http://127.0.0.1:8001
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Main application interface |
+| GET | `/api/health` | Backend health and AI configuration status |
+| POST | `/api/chat` | Submit a question to the Python tutor |
+
+### Health Check
+
+For local development:
+
+```bash
+curl http://127.0.0.1:8001/api/health
+```
+
+For Docker:
+
+```bash
+curl http://127.0.0.1:8003/api/health
+```
+
+Example response when Gemini is disabled:
+
+```json
+{
+  "status": "online",
+  "ai_configured": false,
+  "model": "gemini-3.1-flash-lite",
+  "fallback_available": true
+}
+```
 
 ## Testing
 
@@ -320,6 +459,50 @@ and pull requests:
 Gemini is disabled during automated testing, so no AI API key is
 required for the CI workflow.
 
+The workflow configuration is available in:
+
+```text
+.github/workflows/ci.yml
+```
+
+## Cloud Deployment
+
+The public application is hosted on Render using its Python
+web service environment.
+
+### Deployment Configuration
+
+| Setting | Configuration |
+|---|---|
+| Hosting Provider | Render |
+| Service Type | Web Service |
+| Runtime | Python |
+| Git Branch | main |
+| Health Check | `/api/health` |
+| AI Enabled | false |
+| Deployment | Automatic on commit |
+
+### Build Command
+
+```bash
+python -m pip install -r backend/requirements.txt
+```
+
+### Start Command
+
+```bash
+python -m uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+```
+
+The public deployment uses reference mode and does not require
+a Gemini API key.
+
+Docker support provides an alternative way to run the application
+locally and a portable foundation for future cloud deployments.
+
+The current Render free instance may experience cold starts
+and does not guarantee persistent local database storage.
+
 ## Privacy and Responsible AI
 
 AI-generated explanations may contain inaccuracies and should be
@@ -334,6 +517,9 @@ including age and regional restrictions.
 
 See the [Gemini API Terms of Service](https://ai.google.dev/gemini-api/terms).
 
+The public demonstration operates in reference mode without
+sending questions to Gemini.
+
 ## Limitations
 
 - Retrieval uses lexical matching rather than semantic embeddings.
@@ -341,7 +527,10 @@ See the [Gemini API Terms of Service](https://ai.google.dev/gemini-api/terms).
 - The initial Python runtime download requires an internet connection.
 - AI availability depends on provider quotas and service availability.
 - Browser-side code execution is not a complete security isolation system.
+- Free cloud hosting may experience cold starts and usage restrictions.
+- The default Docker configuration does not provide persistent storage.
 - Production deployment requires additional hosting-specific security checks.
+- The public demonstration does not enable live Gemini generation.
 
 ## Future Improvements
 
@@ -352,7 +541,9 @@ See the [Gemini API Terms of Service](https://ai.google.dev/gemini-api/terms).
 - Learning progress tracking
 - Saved functions and bookmarks
 - Improved accessibility testing
-- Public cloud deployment
+- Persistent cloud database integration
+- Production deployment monitoring
+- Automated Docker image testing in CI
 - Stronger production sandboxing and security controls
 
 ## Developer
