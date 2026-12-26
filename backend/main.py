@@ -15,6 +15,10 @@ from backend.rate_limit import check_rate_limit
 from backend.retriever import retrieve
 from backend.fallback import reference_fallback
 from backend.security import SecurityMiddleware
+from backend.demo_auth import (
+    DemoAuthMiddleware,
+    build_demo_credentials
+)
 
 
 # Project directories
@@ -30,9 +34,66 @@ AI_ENABLED = (
     os.getenv("AI_ENABLED", "false").strip().lower()
     == "true"
 )
+# Private demo configuration
+DEMO_AUTH_REQUIRED = (
+    os.getenv("DEMO_AUTH_REQUIRED", "false")
+    .strip()
+    .lower() == "true"
+)
+
+IS_RENDER = (
+    bool(os.getenv("RENDER_SERVICE_ID"))
+    or os.getenv("RENDER", "").lower() == "true"
+)
+
+DEMO_CREDENTIALS = None
+
+if DEMO_AUTH_REQUIRED:
+
+    DEMO_CREDENTIALS = build_demo_credentials(
+        os.getenv("DEMO_AUTH_USERNAME"),
+        os.getenv("DEMO_AUTH_PASSWORD")
+    )
+
+
+# Temporary cloud AI safety guard.
+# Keep hosted AI disabled until persistent usage
+# tracking has been configured.
+# Hosted AI requires authentication and persistent storage.
+if IS_RENDER and AI_ENABLED:
+
+    if not DEMO_AUTH_REQUIRED:
+
+        raise RuntimeError(
+            "Hosted AI requires private demo authentication."
+        )
+
+    if (
+        os.getenv("AI_RATE_LIMIT_BACKEND", "")
+        .strip()
+        .lower() != "postgres"
+    ):
+
+        raise RuntimeError(
+            "Hosted AI requires PostgreSQL usage tracking."
+        )
+
+    if not os.getenv("AI_RATE_LIMIT_DATABASE_URL"):
+
+        raise RuntimeError(
+            "Hosted AI requires a configured database connection."
+        )
 
 app = FastAPI(title="Python Learning Platform")
+
 app.add_middleware(SecurityMiddleware)
+
+if DEMO_AUTH_REQUIRED:
+
+    app.add_middleware(
+        DemoAuthMiddleware,
+        expected_credentials=DEMO_CREDENTIALS
+    )
 
 
 # Initialize Gemini
